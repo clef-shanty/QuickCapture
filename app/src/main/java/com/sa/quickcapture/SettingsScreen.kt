@@ -34,6 +34,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -79,6 +83,8 @@ fun SettingsScreen(vm: CaptureViewModel, onBack: () -> Unit) {
         if (uri != null) vm.onTreePicked(uri)
     }
     LaunchedEffect(Unit) { vm.loadVaults() }
+    var showFolders by remember { mutableStateOf(false) }
+    if (showFolders) FolderPickerDialog(vm, onDismiss = { showFolders = false })
 
     Scaffold(
         topBar = {
@@ -94,6 +100,15 @@ fun SettingsScreen(vm: CaptureViewModel, onBack: () -> Unit) {
             Modifier.fillMaxSize().padding(pad).imePadding(),
             contentPadding = PaddingValues(bottom = 32.dp),
         ) {
+            item { SectionTitle("Window") }
+            item {
+                ListItem(
+                    headlineContent = { Text("Open as a pop-up") },
+                    supportingContent = { Text("A floating card over what you're doing. Turn off to open full screen.") },
+                    trailingContent = { Switch(checked = vm.popup, onCheckedChange = vm::updatePopup) },
+                )
+            }
+
             item { SectionTitle("Vault location") }
             item {
                 ListItem(
@@ -126,31 +141,19 @@ fun SettingsScreen(vm: CaptureViewModel, onBack: () -> Unit) {
             if (vm.vaultDocId != null) {
                 item { SectionTitle("Capture folder") }
                 item {
-                    OutlinedTextField(
-                        value = vm.folder,
-                        onValueChange = vm::updateFolder,
-                        label = { Text("Folder in the vault") },
-                        supportingText = { Text("Pick one below or type a path. Empty = vault root. Missing folders are created on save.") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    val current = vm.folder.trim().trim('/')
+                    ListItem(
+                        leadingContent = { Icon(Icons.Outlined.Folder, null) },
+                        headlineContent = { Text(current.ifEmpty { "Vault root" }) },
+                        supportingContent = { Text("Where Send to vault saves notes") },
+                        trailingContent = {
+                            FilledTonalButton(onClick = { showFolders = true }) { Text("Change") }
+                        },
                     )
                 }
-                if (vm.loadingFolders) item { LoadingRow() }
-                val typed = vm.folder.trim().trim('/')
-                val shown = if (typed.isEmpty() || typed in vm.folders) vm.folders
-                else vm.folders.filter { it.contains(typed, ignoreCase = true) }
-                item(key = "root") { RadioRow("/ (vault root)", typed.isEmpty()) { vm.updateFolder("") } }
-                items(shown, key = { "f:$it" }) { f -> RadioRow(f, typed == f) { vm.updateFolder(f) } }
             }
 
             item { SectionTitle("New captures") }
-            item {
-                ListItem(
-                    headlineContent = { Text("Open as a pop-up") },
-                    supportingContent = { Text("A floating card over what you're doing. Turn off to open full screen.") },
-                    trailingContent = { Switch(checked = vm.popup, onCheckedChange = vm::updatePopup) },
-                )
-            }
             item {
                 Text(
                     "Start in",
