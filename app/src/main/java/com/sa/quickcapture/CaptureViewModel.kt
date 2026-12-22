@@ -94,7 +94,7 @@ class CaptureViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- mode ----
 
-    fun setMode(m: Mode) {
+    fun switchMode(m: Mode) {
         mode = m
         if (m != Mode.NOTE) {
             val target = m.startType()

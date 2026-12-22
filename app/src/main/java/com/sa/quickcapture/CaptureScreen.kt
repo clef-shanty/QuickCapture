@@ -135,7 +135,7 @@ fun CaptureScreen(vm: CaptureViewModel, onSettings: () -> Unit) {
                 .consumeWindowInsets(pad)
                 .imePadding(),
         ) {
-            ModeSelector(vm.mode, vm::setMode, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+            ModeSelector(vm.mode, vm::switchMode, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
 
             BasicTextField(
                 value = vm.title,

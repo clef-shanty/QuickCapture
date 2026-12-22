@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(i: Intent?) {
         i ?: return
         i.getStringExtra("mode")?.let { name ->
-            runCatching { Mode.valueOf(name) }.getOrNull()?.let(vm::setMode)
+            runCatching { Mode.valueOf(name) }.getOrNull()?.let(vm::switchMode)
         }
         if (i.action == Intent.ACTION_SEND) {
             val text = i.getStringExtra(Intent.EXTRA_TEXT)
