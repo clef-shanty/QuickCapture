@@ -29,6 +29,11 @@ class Prefs(ctx: Context) {
         get() = runCatching { Mode.valueOf(sp.getString("mode", "NOTE")!!) }.getOrDefault(Mode.NOTE)
         set(v) = sp.edit { putString("mode", v.name) }
 
+    /** Open as a floating card instead of full screen. */
+    var popup: Boolean
+        get() = sp.getBoolean("popup", true)
+        set(v) = sp.edit { putBoolean("popup", v) }
+
     var namePattern: String
         get() = sp.getString("name_pattern", "yyyy-MM-dd HHmm") ?: "yyyy-MM-dd HHmm"
         set(v) = sp.edit { putString("name_pattern", v) }

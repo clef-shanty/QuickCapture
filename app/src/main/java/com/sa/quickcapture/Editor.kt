@@ -188,7 +188,7 @@ fun BlockRow(block: Block, vm: CaptureViewModel, showHint: Boolean) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ModeSelector(mode: Mode, onSelect: (Mode) -> Unit, modifier: Modifier = Modifier) {
+fun ModeSelector(mode: Mode, onSelect: (Mode) -> Unit, modifier: Modifier = Modifier, showIcons: Boolean = true) {
     val items = listOf(
         Triple(Mode.NOTE, "Note", Icons.Outlined.Description),
         Triple(Mode.BULLETS, "Bullets", Icons.AutoMirrored.Filled.FormatListBulleted),
@@ -200,7 +200,7 @@ fun ModeSelector(mode: Mode, onSelect: (Mode) -> Unit, modifier: Modifier = Modi
                 selected = mode == m,
                 onClick = { onSelect(m) },
                 shape = SegmentedButtonDefaults.itemShape(index = i, count = items.size),
-                icon = { Icon(icon, null, Modifier.size(18.dp)) },
+                icon = { if (showIcons) Icon(icon, null, Modifier.size(18.dp)) },
             ) { Text(label) }
         }
     }

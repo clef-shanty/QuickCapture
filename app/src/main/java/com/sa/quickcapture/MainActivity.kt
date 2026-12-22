@@ -9,7 +9,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -31,7 +30,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         setContent {
             AppTheme {
-                Surface { App(vm) }
+                App(vm, onClose = { finish() })
             }
         }
     }
@@ -58,11 +57,25 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private enum class Screen { POPUP, FULL, SETTINGS }
+
+/** The window is see-through; the pop-up draws a dimmed backdrop, the other screens are opaque. */
 @Composable
-fun App(vm: CaptureViewModel) {
-    var onSettings by rememberSaveable { mutableStateOf(vm.prefs.treeUri == null) }
-    if (onSettings) SettingsScreen(vm, onBack = { onSettings = false })
-    else CaptureScreen(vm, onSettings = { onSettings = true })
+fun App(vm: CaptureViewModel, onClose: () -> Unit) {
+    fun home() = if (vm.popup) Screen.POPUP else Screen.FULL
+    var screen by rememberSaveable {
+        mutableStateOf(if (vm.prefs.treeUri == null) Screen.SETTINGS else home())
+    }
+    when (screen) {
+        Screen.SETTINGS -> SettingsScreen(vm, onBack = { screen = home() })
+        Screen.FULL -> CaptureScreen(vm, onSettings = { screen = Screen.SETTINGS })
+        Screen.POPUP -> PopupCapture(
+            vm,
+            onExpand = { screen = Screen.FULL },
+            onSettings = { screen = Screen.SETTINGS },
+            onClose = onClose,
+        )
+    }
 }
 
 @Composable

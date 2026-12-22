@@ -62,6 +62,13 @@ class CaptureViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var tags by mutableStateOf(prefs.tags)
         private set
+    var popup by mutableStateOf(prefs.popup)
+        private set
+
+    fun updatePopup(v: Boolean) {
+        popup = v
+        prefs.popup = v
+    }
 
     init {
         val draft = prefs.draft

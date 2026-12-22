@@ -145,6 +145,13 @@ fun SettingsScreen(vm: CaptureViewModel, onBack: () -> Unit) {
 
             item { SectionTitle("New captures") }
             item {
+                ListItem(
+                    headlineContent = { Text("Open as a pop-up") },
+                    supportingContent = { Text("A floating card over what you're doing. Turn off to open full screen.") },
+                    trailingContent = { Switch(checked = vm.popup, onCheckedChange = vm::updatePopup) },
+                )
+            }
+            item {
                 Text(
                     "Start in",
                     style = MaterialTheme.typography.bodyMedium,

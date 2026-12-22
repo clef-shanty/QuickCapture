@@ -9,6 +9,7 @@ A small Android app. Tap its icon, type, tap **Send to vault**. The capture is s
 - **Markdown shortcuts** work like in Obsidian: type `- `, `[ ] `, `# `, `## ` or `> ` at the start of a line.
 - **Enter** continues a list. Enter on an empty item leaves the list (or outdents it). Backspace on an empty line removes it.
 - **Toolbar** above the keyboard: add bullet, add checkbox, heading, bold, italic, strike, highlight, code, [[link]], quote, outdent, indent.
+- **Pop-up mode** (on by default): opens as a floating card over whatever you were doing. Tap outside to close it (the draft is kept). It closes by itself after a send. The ⤢ button switches to full screen. Turn it off in Settings to always open full screen.
 - **Settings**:
   - Vault location (any folder you can pick in Android's folder picker)
   - Which vault (folders that contain `.obsidian` are detected)
