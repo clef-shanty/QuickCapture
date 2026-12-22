@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="tasks"
+        android:shortcutShortLabel="@string/sc_tasks">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.sa.quickcapture.MainActivity"
+            android:targetPackage="com.sa.quickcapture">
+            <extra android:name="mode" android:value="TASKS" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="bullets"
+        android:shortcutShortLabel="@string/sc_bullets">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.sa.quickcapture.MainActivity"
+            android:targetPackage="com.sa.quickcapture">
+            <extra android:name="mode" android:value="BULLETS" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="note"
+        android:shortcutShortLabel="@string/sc_note">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.sa.quickcapture.MainActivity"
+            android:targetPackage="com.sa.quickcapture">
+            <extra android:name="mode" android:value="NOTE" />
+        </intent>
+    </shortcut>
+</shortcuts>

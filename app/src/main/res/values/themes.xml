@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.QuickCapture" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+    </style>
+    <color name="window_bg">#FFFBFAFF</color>
+    <color name="icon_bg">#FF6D4AFF</color>
+</resources>
